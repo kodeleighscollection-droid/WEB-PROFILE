@@ -1,0 +1,54 @@
+{
+  "about": {
+    "name": "Gelo Dev",
+    "image": "owl.jpg",
+    "bio": "Anime-inspired Front-end Developer with a flair for creating vivid, interactive, and emotionally engaging digital experiences. Code meets creativity — just like an opening scene in your favorite anime! 🎨⚡"
+  },
+
+  "work": [
+    {
+      "title": "Front-End Developer | Akihabara Studios",
+      "date": "Mar 2024 - Present",
+      "description": "Bringing anime-style web designs to life with advanced CSS animations and immersive user experiences inspired by Japanese aesthetics."
+    },
+    {
+      "title": "UI Designer | Otaku Web Collective",
+      "date": "Jun 2022 - Feb 2024",
+      "description": "Designed interactive interfaces influenced by anime culture, color psychology, and digital art trends."
+    }
+  ],
+
+  "education": [
+    {
+      "degree": "Bachelor of Science and Information Technology",
+      "school": "Cagayan state university",
+      "year": "2022 - present",
+      "details": "Focused on creative front-end development, visual storytelling, and digital animation for the web."
+    }
+  ],
+
+  "skills": [
+    { "name": "Frontend", "tools": "HTML, CSS, JavaScript, React, GSAP", "level": "90%" },
+    { "name": "Design", "tools": "Figma, Photoshop, After Effects", "level": "85%" },
+    { "name": "Animation", "tools": "CSS Animations, Anime.js, Framer Motion", "level": "80%" }
+  ],
+
+  "certifications": [
+    "Advanced Web Animation - Udemy",
+    "Creative Web Design - Coursera",
+    "Responsive Web Layouts - FreeCodeCamp"
+  ],
+
+  "repositories": [
+    {
+      "name": "Anime Motion UI",
+      "description": "A dynamic anime-style interface library using CSS & GSAP.",
+      "url": "https://github.com/gelo-dev/anime-motion-ui"
+    },
+    {
+      "name": "Otaku Portfolio",
+      "description": "My personal anime-inspired portfolio built from scratch.",
+      "url": "https://github.com/gelo-dev/otaku-portfolio"
+    }
+  ]
+}

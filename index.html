@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelo Dev | Evening Comfort</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Global Reset ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Quicksand', 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  color: #f3f3f3;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ===== Soft Ambient Glow ===== */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(249, 210, 157, 0.12), transparent 70%),
+    radial-gradient(circle at 70% 80%, rgba(255, 196, 99, 0.08), transparent 70%);
+  animation: floatBg 10s ease-in-out infinite alternate;
+  z-index:-1;
+}
+@keyframes floatBg {
+  0% { background-position: 30% 20%, 70% 80%; }
+  100% { background-position: 40% 30%, 60% 70%; }
+}
+
+/* ===== Navbar ===== */
+header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 30px;
+  background:rgba(25,25,40,0.8);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(249,210,157,0.2);
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 0 10px rgba(249,210,157,0.1);
+}
+header .logo {
+  font-size:1.8em;
+  color:#f9d29d;
+  font-weight:600;
+  text-shadow:0 0 8px rgba(249,210,157,0.5);
+}
+nav ul {
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+nav ul li a {
+  text-decoration:none;
+  color:#ddd;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:8px;
+  transition:all .3s ease;
+}
+nav ul li a:hover {
+  background:rgba(255, 196, 99, 0.15);
+  color:#f9d29d;
+  box-shadow:0 0 10px rgba(255, 196, 99, 0.3);
+}
+.menu-toggle { display:none; color:#f9d29d; font-size:2em; cursor:pointer; }
+
+/* ===== Section Defaults ===== */
+section {
+  padding:80px 20px;
+  max-width:1000px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+.section-title {
+  font-size:2.2em;
+  text-align:center;
+  color:#f9d29d;
+  margin-bottom:40px;
+  letter-spacing:2px;
+  text-shadow:0 0 15px rgba(249,210,157,0.4);
+  text-transform:uppercase;
+}
+
+/* ===== About Section ===== */
+.about {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+  text-align:left;
+}
+.about img {
+  width:200px; height:200px;
+  border-radius:50%;
+  border:3px solid #f5c97a;
+  box-shadow:0 0 30px rgba(249,210,157,0.3);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.about img:hover {
+  transform:scale(1.05) rotate(3deg);
+  box-shadow:0 0 40px rgba(249,210,157,0.5);
+}
+.profile-info h1 {
+  color:#f9d29d;
+  font-size:2.4em;
+  margin-bottom:15px;
+  text-shadow:0 0 20px rgba(249,210,157,0.4);
+}
+.profile-info p {
+  color:#e8e4d8;
+  max-width:500px;
+  line-height:1.7;
+}
+
+/* ===== Card Styling ===== */
+.work-card, .edu-card, .repo-card, .cert-item {
+  background:rgba(30,30,50,0.85);
+  border:1px solid rgba(249,210,157,0.15);
+  border-radius:15px;
+  box-shadow:0 6px 25px rgba(249,210,157,0.1);
+  padding:25px;
+  margin-bottom:25px;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.work-card:hover, .edu-card:hover, .repo-card:hover, .cert-item:hover {
+  transform:translateY(-6px);
+  box-shadow:0 0 25px rgba(249,210,157,0.25);
+}
+.work-card h3, .edu-card h3 {
+  color:#f9d29d;
+  margin-bottom:10px;
+}
+
+/* ===== Skills ===== */
+.skill-card {
+  background:rgba(30,30,50,0.85);
+  border-radius:15px;
+  padding:25px;
+  width:240px;
+  text-align:center;
+  margin:10px;
+  box-shadow:0 6px 20px rgba(249,210,157,0.15);
+  transition:all .3s ease;
+}
+.skill-card:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 25px rgba(249,210,157,0.25);
+}
+.skill-card h3 {
+  color:#f9d29d;
+  margin-bottom:10px;
+}
+.progress-bar {
+  width:100%;
+  background:rgba(22,22,38,0.9);
+  border-radius:50px;
+  margin-top:10px;
+  overflow:hidden;
+}
+.progress-bar span {
+  display:block;
+  height:10px;
+  width:0%;
+  background:linear-gradient(90deg, #f9d29d, #f5c97a);
+  border-radius:50px;
+  transition:width 1.5s ease;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align:center;
+  padding:25px;
+  color:#f5c97a;
+  border-top:1px solid rgba(249,210,157,0.2);
+  background:rgba(22,22,38,0.9);
+  box-shadow:0 -4px 15px rgba(249,210,157,0.05);
+}
+
+#lightCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none; 
+}
+
+.repo-card a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: rgba(249, 210, 157, 0.15);
+  color: #f9d29d;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(249, 210, 157, 0.3);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(249, 210, 157, 0.1);
+}
+
+.repo-card a:hover {
+  background: rgba(249, 210, 157, 0.3);
+  color: #fff9f0;
+  box-shadow: 0 0 20px rgba(249, 210, 157, 0.4);
+  transform: translateY(-2px);
+}
+
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  nav ul {
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:60px;
+    right:0;
+    background:rgba(25,25,40,0.95);
+    padding:20px;
+    border-radius:10px;
+    width:200px;
+  }
+  nav ul.active { display:flex; }
+  .menu-toggle { display:block; }
+  .about { flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+
+<body>
+    <canvas id="lightCanvas"></canvas>
+<header>
+  <div class="logo">🌙 Gelo Dev 💫</div>
+  <nav id="nav-menu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#repositories">Portfolio</a></li>
+    </ul>
+  </nav>
+  <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+</header>
+
+<section id="about"></section>
+<section id="work"></section>
+<section id="education"></section>
+<section id="skills"></section>
+<section id="certifications"></section>
+<section id="repositories"></section>
+
+<footer>
+  <p>🌆 Built by Gelo — where Anime meets Code © 2025</p>
+</footer>
+</body>
+
+<script>
+// ===== Mobile Menu =====
+const toggle = document.getElementById('menu-toggle');
+const navMenu = document.querySelector('nav ul');
+toggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+// ===== Data Loading =====
+async function loadData() {
+  const res = await fetch('data.json');
+  const data = await res.json();
+  renderAbout(data.about);
+  renderWork(data.work);
+  renderEducation(data.education);
+  renderSkills(data.skills);
+  renderCerts(data.certifications);
+  renderRepos(data.repositories);
+}
+
+function renderAbout(about){
+  document.getElementById('about').innerHTML = `
+    <div class="about">
+      <img src="${about.image}" alt="${about.name}">
+      <div class="profile-info">
+        <h1>${about.name}</h1>
+        <p>${about.bio}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderWork(work){
+  const el = document.getElementById('work');
+  el.innerHTML = '<h2 class="section-title">Work Experience</h2>' +
+    work.map(job => `
+      <div class="work-card">
+        <h3>${job.title}</h3>
+        <span>${job.date}</span>
+        <p>${job.description}</p>
+      </div>
+    `).join('');
+}
+
+function renderEducation(edu){
+  const el = document.getElementById('education');
+  el.innerHTML = '<h2 class="section-title">Education</h2>' +
+    edu.map(e => `
+      <div class="edu-card">
+        <h3>${e.degree}</h3>
+        <span>${e.school} | ${e.year}</span>
+        <p>${e.details}</p>
+      </div>
+    `).join('');
+}
+
+function renderSkills(skills){
+  const el = document.getElementById('skills');
+  el.innerHTML = '<h2 class="section-title">Skills</h2>' +
+  '<div style="display:flex;flex-wrap:wrap;justify-content:center;">' +
+    skills.map(s => `
+      <div class="skill-card">
+        <h3>${s.name}</h3>
+        <p>${s.tools}</p>
+        <div class="progress-bar"><span style="width:${s.level}"></span></div>
+      </div>
+    `).join('') + '</div>';
+}
+
+function renderCerts(certs){
+  const el = document.getElementById('certifications');
+  el.innerHTML = '<h2 class="section-title">Certifications</h2>' +
+    certs.map(c => `<div class="cert-item">${c}</div>`).join('');
+}
+
+function renderRepos(repos){
+  const el = document.getElementById('repositories');
+  el.innerHTML = '<h2 class="section-title">Repositories</h2>' +
+    repos.map(r => `
+      <div class="repo-card">
+        <h3>${r.name}</h3>
+        <p>${r.description}</p>
+        <a href="${r.url}" target="_blank">View Repo</a>
+      </div>
+    `).join('');
+}
+
+loadData();
+
+// ===== Floating Light Particles (Evening Glow) =====
+const canvas = document.getElementById('lightCanvas');
+const ctx = canvas.getContext('2d');
+let w, h;
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+let lights = Array(40).fill().map(() => ({
+  x: Math.random() * w,
+  y: Math.random() * h,
+  r: Math.random() * 1.8 + 0.5,
+  s: Math.random() * 0.6 + 0.2
+}));
+
+function draw() {
+  ctx.clearRect(0,0,w,h);
+  for (let l of lights) {
+    ctx.beginPath();
+    ctx.arc(l.x, l.y, l.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255, 220, 150, ${0.3 + Math.sin(Date.now()*l.s*0.001)*0.3})`;
+    ctx.fill();
+    l.y -= l.s;
+    if (l.y < 0) l.y = h;
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</html>
